@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05060B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="رحلة للقمر — هدية رقمية عبر المجموعة الشمسية">
+  <title>رحلة للقمر</title>
+  <link rel="icon" type="image/png" href="assets/moon.png">
+  <link rel="apple-touch-icon" href="assets/moon.png">
+  <style>
+    /* =====================================================================
+       LOCAL BUNDLED FONTS (Zero network requests at runtime)
+       ===================================================================== */
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: italic;
+      font-weight: 400 700;
+      font-display: block;
+      src: url('assets/fonts/cormorant-latin-italic-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: block;
+      src: url('assets/fonts/cormorant-latin-normal-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: 'Noto Naskh Arabic';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: block;
+      src: url('assets/fonts/noto-naskh-arabic-arabic-normal-400.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+    }
+
+    @font-face {
+      font-family: 'Noto Naskh Arabic';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: block;
+      src: url('assets/fonts/noto-naskh-arabic-latin-normal-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* =====================================================================
+       DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --bg-black: #05060B;
+      --bg-indigo: #0B1026;
+      --gold: #F5D061;
+      --gold-soft: rgba(245, 208, 97, 0.32);
+      --gold-pale: #FBE6A2;
+      --warm-white: #F7F4EC;
+      --muted-grey: rgba(247, 244, 236, 0.58);
+      --muted-red: #E05A6B;
+      --ease-cinema: cubic-bezier(.22, .61, .36, 1);
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', 'Tahoma', serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-black);
+      color: var(--warm-white);
+      font-family: var(--font-arabic);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* =====================================================================
+       CONTINUOUS COSMIC BACKDROP (Nebula + Vignette + Starfield)
+       ===================================================================== */
+    .cosmos {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, var(--bg-indigo) 0%, var(--bg-black) 78%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      background-image: url('assets/nebula.jpg');
+      background-position: center 48%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+      opacity: 0.78;
+      will-change: transform;
+      animation: nebulaZoom 28s var(--ease-cinema) infinite alternate;
+    }
+
+    @keyframes nebulaZoom {
+      0% {
+        transform: translate3d(calc(var(--px, 0px) - 0.6%), calc(var(--py, 0px) + 0.4%), 0) scale(1.06);
+      }
+      100% {
+        transform: translate3d(calc(var(--px, 0px) + 0.6%), calc(var(--py, 0px) - 0.5%), 0) scale(1.12);
+      }
+    }
+
+    .nebula-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 46%, rgba(11, 16, 38, 0.22) 0%, rgba(5, 6, 11, 0.66) 68%, rgba(5, 6, 11, 0.90) 100%),
+        linear-gradient(180deg, rgba(5, 6, 11, 0.58) 0%, rgba(5, 6, 11, 0.14) 36%, rgba(5, 6, 11, 0.28) 70%, rgba(5, 6, 11, 0.80) 100%);
+    }
+
+    .starfield {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       SHARED SCREEN ARCHITECTURE
+       ===================================================================== */
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + var(--safe-top)) calc(20px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(20px + var(--safe-left));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 700ms var(--ease-cinema), visibility 700ms var(--ease-cinema), transform 700ms var(--ease-cinema);
+    }
+
+    .screen.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       SCREEN 1 — INTRO (Automatic, 2.2s + 700ms cross-fade)
+       ===================================================================== */
+    .screen-intro {
+      z-index: 4;
+      background: transparent;
+      transition: opacity 700ms var(--ease-cinema), visibility 700ms var(--ease-cinema);
+    }
+
+    .intro-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      user-select: none;
+    }
+
+    .intro-label {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 2.85rem);
+      letter-spacing: 0.09em;
+      color: var(--warm-white);
+      text-shadow: 0 2px 26px rgba(5, 6, 11, 0.85), 0 0 36px rgba(245, 208, 97, 0.14);
+      padding-left: 0.09em; /* optically center letter-spaced italic */
+    }
+
+    .intro-track {
+      width: 120px;
+      height: 1.5px;
+      background: rgba(247, 244, 236, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      direction: ltr;
+      position: relative;
+    }
+
+    .intro-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(245, 208, 97, 0.72) 0%, var(--gold) 65%, #FFF2C2 100%);
+      box-shadow: 0 0 12px rgba(245, 208, 97, 0.55);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .intro-fill.is-filling {
+      animation: introFill 2200ms var(--ease-cinema) forwards;
+    }
+
+    @keyframes introFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* =====================================================================
+       SCREEN 2 — GATE (Password)
+       ===================================================================== */
+    .screen-gate {
+      z-index: 3;
+      transition: opacity 700ms var(--ease-cinema), visibility 700ms var(--ease-cinema), transform 500ms var(--ease-cinema);
+    }
+
+    .screen-gate.is-exiting {
+      opacity: 0;
+      transform: scale(0.94);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 500ms var(--ease-cinema), transform 500ms var(--ease-cinema), visibility 500ms var(--ease-cinema);
+    }
+
+    .gate-content {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .crescent-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      will-change: transform;
+      animation: floatCrescent 4s ease-in-out infinite;
+    }
+
+    .crescent-wrap::before {
+      content: '';
+      position: absolute;
+      width: 170%;
+      height: 170%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 208, 97, 0.24) 0%, rgba(245, 208, 97, 0.06) 44%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .crescent-svg {
+      position: relative;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(245, 208, 97, 0.48)) drop-shadow(0 0 42px rgba(245, 208, 97, 0.2));
+    }
+
+    .crescent-gate {
+      width: 82px;
+      height: 82px;
+    }
+
+    @keyframes floatCrescent {
+      0%, 100% { transform: translateY(-6px); }
+      50%      { transform: translateY(6px); }
+    }
+
+    .gate-title {
+      font-family: var(--font-arabic);
+      font-weight: 600;
+      font-size: clamp(2rem, 7vw, 2.5rem);
+      line-height: 1.35;
+      color: var(--warm-white);
+      text-shadow: 0 2px 24px rgba(5, 6, 11, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .gate-subtitle {
+      font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+      font-weight: 400;
+      color: var(--muted-grey);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .gate-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .input-shell {
+      width: 100%;
+      max-width: 248px;
+    }
+
+    .gate-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 208, 97, 0.30);
+      background: rgba(11, 16, 38, 0.62);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      color: var(--warm-white);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+      caret-color: var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(5, 6, 11, 0.45);
+      transition: border-color 400ms var(--ease-cinema), box-shadow 400ms var(--ease-cinema), background-color 400ms var(--ease-cinema);
+      padding-left: calc(22px + 0.28em); /* optical center with tracking */
+    }
+
+    .gate-input::placeholder {
+      color: rgba(247, 244, 236, 0.26);
+      letter-spacing: 0.32em;
+    }
+
+    .gate-input:focus {
+      border-color: rgba(245, 208, 97, 0.72);
+      background: rgba(11, 16, 38, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 4px rgba(245, 208, 97, 0.12), 0 12px 36px rgba(5, 6, 11, 0.55);
+    }
+
+    .gate-input.has-error {
+      border-color: rgba(224, 90, 107, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 4px rgba(224, 90, 107, 0.14), 0 12px 32px rgba(5, 6, 11, 0.5);
+    }
+
+    .gate-btn {
+      width: 100%;
+      max-width: 248px;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FBE086 0%, var(--gold) 60%, #DCAC35 100%);
+      color: var(--bg-black);
+      font-family: var(--font-arabic);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 208, 97, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 400ms var(--ease-cinema), box-shadow 400ms var(--ease-cinema), filter 400ms var(--ease-cinema);
+    }
+
+    .gate-btn:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 34px rgba(245, 208, 97, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .gate-btn:active {
+      transform: scale(0.975);
+      filter: brightness(0.96);
+    }
+
+    .gate-btn:focus-visible {
+      outline: 2px solid var(--warm-white);
+      outline-offset: 4px;
+    }
+
+    .gate-error {
+      min-height: 1.8em;
+      margin-top: 6px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--muted-red);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 420ms var(--ease-cinema), transform 420ms var(--ease-cinema);
+      text-shadow: 0 2px 12px rgba(5, 6, 11, 0.8);
+    }
+
+    .gate-error.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Three quick 8px oscillations */
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      14%      { transform: translateX(-8px); }
+      28%      { transform: translateX(8px); }
+      42%      { transform: translateX(-8px); }
+      57%      { transform: translateX(8px); }
+      71%      { transform: translateX(-8px); }
+      85%      { transform: translateX(8px); }
+    }
+
+    .is-shaking {
+      animation: shakeInput 460ms cubic-bezier(.36, .07, .19, .97) both;
+    }
+
+    /* =====================================================================
+       SCREEN 3 — JOURNEY (7 Solar System Bodies)
+       ===================================================================== */
+    .screen-journey {
+      z-index: 2;
+      justify-content: space-between;
+      padding: calc(16px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      transition: opacity 850ms var(--ease-cinema), visibility 850ms var(--ease-cinema);
+    }
+
+    .journey-header {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      position: relative;
+      z-index: 4;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 208, 97, 0.36);
+      background: rgba(11, 16, 38, 0.62);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.14em;
+      padding-left: calc(18px + 0.14em);
+      direction: ltr;
+      transition: border-color 500ms var(--ease-cinema), box-shadow 500ms var(--ease-cinema);
+    }
+
+    .progress-pill.is-bump {
+      border-color: rgba(245, 208, 97, 0.72);
+      box-shadow: 0 0 18px rgba(245, 208, 97, 0.24);
+    }
+
+    .journey-instruction {
+      font-size: clamp(0.95rem, 3.2vw, 1.12rem);
+      font-weight: 400;
+      color: rgba(247, 244, 236, 0.88);
+      line-height: 1.5;
+      max-width: 36ch;
+      text-shadow: 0 2px 16px rgba(5, 6, 11, 0.9);
+    }
+
+    /* Field holding the 7 scattered celestial bodies */
+    .cosmos-field {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      flex: 1 1 auto;
+      min-height: 290px;
+      margin: 4px auto;
+    }
+
+    .planet-btn {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: inherit;
+      outline: none;
+      -webkit-user-select: none;
+      user-select: none;
+      z-index: 2;
+      transition: opacity 650ms var(--ease-cinema);
+    }
+
+    .planet-btn:focus-visible .planet-visual {
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    /* Separate wrappers so float, tap-shrink, and wrong-shake never collide */
+    .planet-float {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      will-change: transform;
+      animation: floatBody var(--dur, 6.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes floatBody {
+      0%, 100% { transform: translate3d(0, -5px, 0); }
+      50%      { transform: translate3d(0, 6px, 0); }
+    }
+
+    .planet-state {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 650ms var(--ease-cinema), transform 650ms var(--ease-cinema);
+      will-change: transform, opacity;
+    }
+
+    .planet-glow {
+      position: absolute;
+      inset: -44%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 66%);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: opacity 650ms var(--ease-cinema), transform 650ms var(--ease-cinema);
+    }
+
+    .planet-visual {
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform 500ms var(--ease-cinema), filter 650ms var(--ease-cinema);
+    }
+
+    .planet-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 18px rgba(5, 6, 11, 0.75));
+    }
+
+    /* Saturn needs wider horizontal container so its real Cassini rings stay intact */
+    .planet-btn[data-id="saturn"] .planet-visual {
+      width: calc(var(--size) * 1.62);
+      height: calc(var(--size) * 0.78);
+      border-radius: 40%;
+    }
+
+    .planet-btn[data-id="saturn"] .planet-glow {
+      inset: -38% -20%;
+    }
+
+    .planet-name {
+      font-family: var(--font-arabic);
+      font-size: clamp(0.68rem, 2.2vw, 0.80rem);
+      font-weight: 400;
+      color: rgba(247, 244, 236, 0.74);
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(5, 6, 11, 0.95);
+      transition: opacity 650ms var(--ease-cinema), color 650ms var(--ease-cinema);
+      white-space: nowrap;
+    }
+
+    /* Expanding halo pulse on correct tap */
+    .planet-ripple {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      opacity: 0;
+      transform: scale(0.82);
+      pointer-events: none;
+    }
+
+    .planet-btn.is-ripple .planet-ripple {
+      animation: planetRipple 780ms var(--ease-cinema) forwards;
+    }
+
+    @keyframes planetRipple {
+      0%   { opacity: 0.72; transform: scale(0.88); }
+      100% { opacity: 0;    transform: scale(1.78); }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .planet-btn:not(.is-done):hover .planet-visual {
+        transform: scale(1.07);
+      }
+      .planet-btn:not(.is-done):hover .planet-glow {
+        opacity: 0.96;
+        transform: scale(1.12);
+      }
+      .planet-btn:not(.is-done):hover .planet-name {
+        color: var(--warm-white);
+      }
+    }
+
+    .planet-btn:not(.is-done):active .planet-visual {
+      transform: scale(0.95);
+    }
+
+    /* Tapped in correct order: dimmed to 40% & shrunk slightly */
+    .planet-btn.is-done {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .planet-btn.is-done .planet-state {
+      opacity: 0.4;
+      transform: scale(0.86);
+    }
+
+    .planet-btn.is-done .planet-glow {
+      opacity: 0.25;
+    }
+
+    .planet-btn.is-done .planet-name {
+      opacity: 0.4;
+    }
+
+    /* Mobile-first true-order constellation layout (Sun -> Saturn, 320px+ safe) */
+    .planet-btn[data-id="sun"]     { --x: 78%; --y: 12%; --size: clamp(66px, 19vw, 94px); --glow: rgba(255, 146, 38, 0.70); }
+    .planet-btn[data-id="mercury"] { --x: 40%; --y: 20%; --size: clamp(44px, 12.5vw, 60px); --glow: rgba(196, 204, 219, 0.44); }
+    .planet-btn[data-id="venus"]   { --x: 19%; --y: 38%; --size: clamp(50px, 14.5vw, 68px); --glow: rgba(244, 224, 180, 0.48); }
+    .planet-btn[data-id="earth"]   { --x: 59%; --y: 45%; --size: clamp(54px, 15.5vw, 76px); --glow: rgba(94, 174, 255, 0.56); }
+    .planet-btn[data-id="mars"]    { --x: 82%; --y: 63%; --size: clamp(48px, 13.8vw, 66px); --glow: rgba(226, 114, 70, 0.54); }
+    .planet-btn[data-id="jupiter"] { --x: 24%; --y: 72%; --size: clamp(68px, 19.5vw, 96px); --glow: rgba(228, 178, 128, 0.48); }
+    .planet-btn[data-id="saturn"]  { --x: 62%; --y: 86%; --size: clamp(58px, 16.5vw, 82px); --glow: rgba(235, 208, 146, 0.50); }
+
+    /* Composed wide orbital sweep for tablets & desktops */
+    @media (min-width: 720px) {
+      .planet-btn[data-id="sun"]     { --x: 88%; --y: 32%; --size: clamp(92px, 9.8vw, 118px); }
+      .planet-btn[data-id="mercury"] { --x: 73%; --y: 60%; --size: clamp(56px, 5.8vw, 70px); }
+      .planet-btn[data-id="venus"]   { --x: 59%; --y: 28%; --size: clamp(68px, 7.2vw, 84px); }
+      .planet-btn[data-id="earth"]   { --x: 47%; --y: 64%; --size: clamp(74px, 7.8vw, 92px); }
+      .planet-btn[data-id="mars"]    { --x: 34%; --y: 32%; --size: clamp(64px, 6.6vw, 78px); }
+      .planet-btn[data-id="jupiter"] { --x: 22%; --y: 64%; --size: clamp(96px, 10.2vw, 124px); }
+      .planet-btn[data-id="saturn"]  { --x: 11%; --y: 31%; --size: clamp(82px, 8.6vw, 104px); }
+    }
+
+    /* Extra-short mobile viewports (e.g. iPhone SE landscape or tiny height) */
+    @media (max-height: 600px) and (max-width: 719px) {
+      .cosmos-field { min-height: 240px; }
+      .planet-btn[data-id="sun"]     { --size: 58px; --y: 12%; }
+      .planet-btn[data-id="mercury"] { --size: 40px; --y: 20%; }
+      .planet-btn[data-id="venus"]   { --size: 45px; --y: 38%; }
+      .planet-btn[data-id="earth"]   { --size: 48px; --y: 47%; }
+      .planet-btn[data-id="mars"]    { --size: 42px; --y: 62%; }
+      .planet-btn[data-id="jupiter"] { --size: 58px; --y: 72%; }
+      .planet-btn[data-id="saturn"]  { --size: 50px; --y: 86%; }
+    }
+
+    /* Bottom message panel + NASA credit */
+    .journey-footer {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 4;
+    }
+
+    .message-panel {
+      width: 100%;
+      min-height: 76px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 208, 97, 0.22);
+      background: rgba(11, 16, 38, 0.56);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(5, 6, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 500ms var(--ease-cinema), transform 500ms var(--ease-cinema), border-color 500ms var(--ease-cinema);
+    }
+
+    .message-panel.has-message {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .message-text {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.06rem, 3.8vw, 1.28rem);
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--warm-white);
+      text-shadow: 0 2px 14px rgba(5, 6, 11, 0.65);
+    }
+
+    .message-text.is-entering {
+      animation: lineFadeUp 350ms var(--ease-cinema) forwards;
+    }
+
+    @keyframes lineFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .photo-credit {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 236, 0.42);
+      direction: ltr;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       SCREEN 4 — CLOSING
+       ===================================================================== */
+    .screen-closing {
+      z-index: 5;
+      text-align: center;
+      transition: opacity 900ms var(--ease-cinema), visibility 900ms var(--ease-cinema);
+    }
+
+    .closing-content {
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+    .crescent-closing-wrap {
+      margin-bottom: 18px;
+      animation: floatCrescent 5.2s ease-in-out infinite;
+    }
+
+    .crescent-closing-wrap::before {
+      width: 210%;
+      height: 210%;
+      background: radial-gradient(circle, rgba(245, 208, 97, 0.30) 0%, rgba(245, 208, 97, 0.08) 42%, transparent 72%);
+    }
+
+    .crescent-closing {
+      width: clamp(118px, 32vw, 160px);
+      height: clamp(118px, 32vw, 160px);
+      filter: drop-shadow(0 0 24px rgba(245, 208, 97, 0.56)) drop-shadow(0 0 64px rgba(245, 208, 97, 0.24));
+    }
+
+    .closing-heart {
+      width: 26px;
+      height: 26px;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      filter: drop-shadow(0 0 14px rgba(224, 90, 107, 0.65));
+      transition: opacity 800ms var(--ease-cinema) 250ms, transform 800ms var(--ease-cinema) 250ms;
+    }
+
+    .closing-dedication {
+      font-family: var(--font-arabic);
+      font-size: clamp(0.95rem, 3.2vw, 1.08rem);
+      font-weight: 400;
+      color: rgba(245, 208, 97, 0.88);
+      letter-spacing: 0.03em;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(10px);
+      text-shadow: 0 2px 18px rgba(5, 6, 11, 0.8);
+      transition: opacity 850ms var(--ease-cinema) 450ms, transform 850ms var(--ease-cinema) 450ms;
+    }
+
+    .closing-line {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 5.8vw, 3rem);
+      line-height: 1.3;
+      letter-spacing: 0.015em;
+      color: var(--warm-white);
+      direction: ltr;
+      text-shadow: 0 2px 30px rgba(5, 6, 11, 0.85), 0 0 40px rgba(245, 208, 97, 0.14);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 900ms var(--ease-cinema) 700ms, transform 900ms var(--ease-cinema) 700ms;
+    }
+
+    .screen-closing.is-active .closing-heart,
+    .screen-closing.is-active .closing-dedication,
+    .screen-closing.is-active .closing-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       REDUCED MOTION (Keep fades, remove floating & parallax)
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .nebula-layer {
+        animation: none;
+        transform: scale(1.06);
+      }
+      .crescent-wrap,
+      .crescent-closing-wrap,
+      .planet-float {
+        animation: none;
+        transform: none;
+      }
+      .is-shaking {
+        animation: none;
+      }
+      .planet-btn.is-ripple .planet-ripple {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Continuous deep-space backdrop across all four screens -->
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula-layer" id="nebulaLayer"></div>
+    <div class="nebula-vignette"></div>
+    <canvas class="starfield" id="starfield"></canvas>
+  </div>
+
+  <main class="stage">
+    <!-- SCREEN 1 — INTRO (automatic 2.2s) -->
+    <section class="screen screen-intro is-active" id="screenIntro" aria-label="Loading">
+      <div class="intro-stack">
+        <p class="intro-label" dir="ltr" lang="en">Loading</p>
+        <div class="intro-track" dir="ltr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="intro-fill" id="introFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2 — GATE -->
+    <section class="screen screen-gate" id="screenGate" aria-labelledby="gateTitle">
+      <div class="gate-content">
+        <div class="crescent-wrap" aria-hidden="true">
+          <svg class="crescent-svg crescent-gate" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldCrescentGate" x1="22" y1="12" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF0B8"/>
+                <stop offset="48%" stop-color="#F5D061"/>
+                <stop offset="100%" stop-color="#C99A2E"/>
+              </linearGradient>
+              <mask id="crescentMaskGate">
+                <rect width="120" height="120" fill="black"/>
+                <circle cx="60" cy="60" r="42" fill="white"/>
+                <circle cx="77" cy="49" r="35" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="60" cy="60" r="44" fill="url(#goldCrescentGate)" mask="url(#crescentMaskGate)"/>
+          </svg>
+        </div>
+
+        <h1 class="gate-title" id="gateTitle">رحلة للقمر</h1>
+        <p class="gate-subtitle">اكتبي الباسورد</p>
+
+        <form class="gate-form" id="gateForm" novalidate>
+          <div class="input-shell" id="inputShell">
+            <input
+              class="gate-input"
+              id="passwordInput"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="12"
+              placeholder="••••••"
+              aria-label="اكتبي الباسورد"
+              aria-describedby="gateError"
+            >
+          </div>
+          <button class="gate-btn" type="submit" id="gateBtn">ابدأ الرحلة</button>
+        </form>
+
+        <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3 — JOURNEY -->
+    <section class="screen screen-journey" id="screenJourney" aria-label="رحلة عبر المجموعة الشمسية">
+      <header class="journey-header">
+        <div class="progress-pill" id="progressPill" dir="ltr" aria-live="polite">0 / 7</div>
+        <p class="journey-instruction">دوسي على الكواكب بالترتيب من الشمس لحد زحل</p>
+      </header>
+
+      <div class="cosmos-field" id="cosmosField" role="group" aria-label="الكواكب"></div>
+
+      <footer class="journey-footer">
+        <div class="message-panel" id="messagePanel" aria-live="polite">
+          <p class="message-text" id="messageText"></p>
+        </div>
+        <p class="photo-credit" dir="ltr" lang="en">Photos: NASA / ESA / JPL</p>
+      </footer>
+    </section>
+
+    <!-- SCREEN 4 — CLOSING -->
+    <section class="screen screen-closing" id="screenClosing" aria-label="الرسالة الأخيرة">
+      <div class="closing-content">
+        <div class="crescent-wrap crescent-closing-wrap" aria-hidden="true">
+          <svg class="crescent-svg crescent-closing" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldCrescentClosing" x1="18" y1="10" x2="96" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3C8"/>
+                <stop offset="46%" stop-color="#F5D061"/>
+                <stop offset="100%" stop-color="#C69628"/>
+              </linearGradient>
+              <mask id="crescentMaskClosing">
+                <rect width="120" height="120" fill="black"/>
+                <circle cx="60" cy="60" r="44" fill="white"/>
+                <circle cx="78" cy="48" r="36" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="60" cy="60" r="46" fill="url(#goldCrescentClosing)" mask="url(#crescentMaskClosing)"/>
+          </svg>
+        </div>
+
+        <svg class="closing-heart" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 27.6C15.5 27.6 15 27.4 14.6 27.1C9.1 22.8 3.5 18 3.5 11.4C3.5 7.2 6.8 4 10.9 4C13.1 4 15 5 16 6.6C17 5 18.9 4 21.1 4C25.2 4 28.5 7.2 28.5 11.4C28.5 18 22.9 22.8 17.4 27.1C17 27.4 16.5 27.6 16 27.6Z" fill="#E05A6B"/>
+        </svg>
+
+        <p class="closing-dedication">إلى دودز</p>
+        <p class="closing-line" dir="ltr" lang="en">Welcome, Doods, to where you truly belong.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PASSCODE = '204069';
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var BODIES = [
+        {
+          id: 'sun',
+          name: 'الشمس',
+          img: 'assets/sun.png',
+          alt: 'الشمس',
+          line: 'من أول ما عرفتك والدنيا بقت أوسع.'
+        },
+        {
+          id: 'mercury',
+          name: 'عطارد',
+          img: 'assets/mercury.png',
+          alt: 'عطارد',
+          line: 'وجودك بيدفي أي يوم عندي.'
+        },
+        {
+          id: 'venus',
+          name: 'الزهرة',
+          img: 'assets/venus.png',
+          alt: 'الزهرة',
+          line: 'معاكي بحس بالهدوء والأمان.'
+        },
+        {
+          id: 'earth',
+          name: 'الأرض',
+          img: 'assets/earth.png',
+          alt: 'الأرض',
+          line: 'لو لفيت الكون كله هختارك إنتي.'
+        },
+        {
+          id: 'mars',
+          name: 'المريخ',
+          img: 'assets/mars.png',
+          alt: 'المريخ',
+          line: 'كل نجمة في السما بتفكرني بيكي.'
+        },
+        {
+          id: 'jupiter',
+          name: 'المشتري',
+          img: 'assets/jupiter.png',
+          alt: 'المشتري',
+          line: 'قربنا نوصل… خليكي مكمّلة.'
+        },
+        {
+          id: 'saturn',
+          name: 'زحل',
+          img: 'assets/saturn.png',
+          alt: 'زحل',
+          line: 'وصلتي للقمر… بس قمري أنا إنتي'
+        }
+      ];
+
+      /* DOM references */
+      var nebulaLayer = document.getElementById('nebulaLayer');
+      var canvas = document.getElementById('starfield');
+      var screenIntro = document.getElementById('screenIntro');
+      var introFill = document.getElementById('introFill');
+      var screenGate = document.getElementById('screenGate');
+      var gateForm = document.getElementById('gateForm');
+      var inputShell = document.getElementById('inputShell');
+      var passwordInput = document.getElementById('passwordInput');
+      var gateError = document.getElementById('gateError');
+      var screenJourney = document.getElementById('screenJourney');
+      var cosmosField = document.getElementById('cosmosField');
+      var progressPill = document.getElementById('progressPill');
+      var messagePanel = document.getElementById('messagePanel');
+      var messageText = document.getElementById('messageText');
+      var screenClosing = document.getElementById('screenClosing');
+
+      /* =====================================================================
+         STARFIELD (Runs continuously across all screens)
+         ===================================================================== */
+      var ctx = canvas.getContext('2d');
+      var stars = [];
+      var width = 0;
+      var height = 0;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var starRafId = null;
+
+      function createStar(randomY) {
+        var r = Math.random();
+        var tint = r < 0.72 ? [247, 244, 236] : (r < 0.88 ? [245, 208, 97] : [188, 210, 255]);
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 4,
+          radius: 0.45 + Math.random() * 1.25,
+          alpha: 0.22 + Math.random() * 0.62,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.0005 + Math.random() * 0.0012,
+          vx: (Math.random() - 0.5) * 0.014,
+          vy: -(0.006 + Math.random() * 0.018),
+          tint: tint
+        };
+      }
+
+      function resizeStarfield() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var count = Math.round(Math.min(130, Math.max(58, (width * height) / 11500)));
+        stars = [];
+        for (var i = 0; i < count; i++) {
+          stars.push(createStar(true));
+        }
+        if (prefersReduced) {
+          drawStars(0, true);
+        }
+      }
+
+      var lastTime = performance.now();
+      function drawStars(now, staticOnly) {
+        var dt = staticOnly ? 0 : Math.min(50, now - lastTime);
+        lastTime = now;
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          if (!staticOnly) {
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.phase += s.twinkleSpeed * dt;
+            if (s.y < -4) { s.y = height + 4; s.x = Math.random() * width; }
+            if (s.x < -4) { s.x = width + 4; }
+            if (s.x > width + 4) { s.x = -4; }
+          }
+          var twinkle = staticOnly ? 1 : (0.68 + 0.32 * Math.sin(s.phase));
+          var a = s.alpha * twinkle;
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + s.tint[0] + ',' + s.tint[1] + ',' + s.tint[2] + ',' + a.toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function animateStars(now) {
+        drawStars(now, false);
+        starRafId = window.requestAnimationFrame(animateStars);
+      }
+
+      resizeStarfield();
+      window.addEventListener('resize', resizeStarfield, { passive: true });
+      if (!prefersReduced) {
+        starRafId = window.requestAnimationFrame(animateStars);
+      }
+
+      /* Subtle pointer parallax on desktop (disabled for reduced motion) */
+      if (!prefersReduced) {
+        window.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          var nx = (e.clientX / window.innerWidth - 0.5) * -14;
+          var ny = (e.clientY / window.innerHeight - 0.5) * -10;
+          nebulaLayer.style.setProperty('--px', nx.toFixed(2) + 'px');
+          nebulaLayer.style.setProperty('--py', ny.toFixed(2) + 'px');
+        }, { passive: true });
+      }
+
+      /* =====================================================================
+         PRELOAD PLANET IMAGES SILENTLY
+         ===================================================================== */
+      BODIES.forEach(function (body) {
+        var pre = new Image();
+        pre.src = body.img;
+      });
+
+      /* =====================================================================
+         SCREEN 1 — INTRO (2.2s automatic, then 700ms cross-fade to Gate)
+         ===================================================================== */
+      window.requestAnimationFrame(function () {
+        introFill.classList.add('is-filling');
+      });
+
+      window.setTimeout(function () {
+        screenIntro.classList.remove('is-active');
+        screenGate.classList.add('is-active');
+      }, 2200);
+
+      /* =====================================================================
+         SCREEN 2 — GATE (Accept Western & Arabic-Indic digits, ignore spaces)
+         ===================================================================== */
+      function normalizeDigits(value) {
+        return value
+          .replace(/[\u0660-\u0669]/g, function (d) {
+            return String(d.charCodeAt(0) - 0x0660);
+          })
+          .replace(/[\u06F0-\u06F9]/g, function (d) {
+            return String(d.charCodeAt(0) - 0x06F0);
+          })
+          .replace(/\s+/g, '');
+      }
+
+      function triggerShake(el) {
+        el.classList.remove('is-shaking');
+        void el.offsetWidth; // restart keyframe cleanly
+        el.classList.add('is-shaking');
+      }
+
+      var gateUnlocked = false;
+
+      passwordInput.addEventListener('input', function () {
+        if (gateError.classList.contains('is-visible')) {
+          gateError.classList.remove('is-visible');
+          passwordInput.classList.remove('has-error');
+        }
+      });
+
+      gateForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (gateUnlocked) return;
+
+        var entered = normalizeDigits(passwordInput.value);
+
+        if (entered === PASSCODE) {
+          gateUnlocked = true;
+          passwordInput.blur();
+          gateError.classList.remove('is-visible');
+          passwordInput.classList.remove('has-error');
+
+          screenGate.classList.add('is-exiting');
+          screenGate.classList.remove('is-active');
+
+          window.setTimeout(function () {
+            screenJourney.classList.add('is-active');
+          }, 180);
+        } else {
+          gateError.textContent = 'الباسورد مش صح، جربي تاني';
+          gateError.classList.add('is-visible');
+          passwordInput.classList.add('has-error');
+          triggerShake(inputShell);
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
+      });
+
+      /* =====================================================================
+         SCREEN 3 — JOURNEY (Interactive Solar System Sequence)
+         ===================================================================== */
+      var currentStep = 0;
+      var journeyComplete = false;
+
+      function buildPlanets() {
+        var frag = document.createDocumentFragment();
+
+        BODIES.forEach(function (body, index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'planet-btn';
+          btn.setAttribute('data-id', body.id);
+          btn.setAttribute('data-index', String(index));
+          btn.setAttribute('aria-label', body.name);
+
+          // Random 5 to 8 second float duration + out-of-sync delay
+          var dur = (5 + Math.random() * 3).toFixed(2);
+          var delay = (-Math.random() * 7).toFixed(2);
+          btn.style.setProperty('--dur', dur + 's');
+          btn.style.setProperty('--delay', delay + 's');
+
+          btn.innerHTML =
+            '<span class="planet-float">' +
+              '<span class="planet-state">' +
+                '<span class="planet-glow" aria-hidden="true"></span>' +
+                '<span class="planet-ripple" aria-hidden="true"></span>' +
+                '<span class="planet-visual">' +
+                  '<img class="planet-img" src="' + body.img + '" alt="' + body.alt + '" draggable="false" decoding="async">' +
+                '</span>' +
+                '</span>' +
+              '<span class="planet-name">' + body.name + '</span>' +
+            '</span>';
+
+          btn.addEventListener('click', function () {
+            handlePlanetTap(btn, index, body);
+          });
+
+          frag.appendChild(btn);
+        });
+
+        cosmosField.appendChild(frag);
+      }
+
+      function showLine(text) {
+        messagePanel.classList.add('has-message');
+        messageText.classList.remove('is-entering');
+        messageText.textContent = text;
+        void messageText.offsetWidth; // restart 350ms fade-up
+        messageText.classList.add('is-entering');
+      }
+
+      function bumpProgress(step) {
+        progressPill.textContent = step + ' / ' + BODIES.length;
+        progressPill.classList.add('is-bump');
+        window.setTimeout(function () {
+          progressPill.classList.remove('is-bump');
+        }, 420);
+      }
+
+      function handlePlanetTap(btn, index, body) {
+        if (journeyComplete || btn.classList.contains('is-done')) return;
+
+        if (index === currentStep) {
+          btn.classList.add('is-done', 'is-ripple');
+          btn.setAttribute('aria-disabled', 'true');
+          currentStep += 1;
+
+          bumpProgress(currentStep);
+          showLine(body.line);
+
+          if (currentStep === BODIES.length) {
+            journeyComplete = true;
+            // After the seventh line, pause 1.4s then fade into Closing
+            window.setTimeout(function () {
+              screenJourney.classList.remove('is-active');
+              screenClosing.classList.add('is-active');
+            }, 1400);
+          }
+        } else {
+          // Wrong body: shake that body only, counter does not move
+          var stateWrap = btn.querySelector('.planet-state');
+          triggerShake(stateWrap);
+        }
+      }
+
+      buildPlanets();
+    })();
+  </script>
+</body>
+</html>
